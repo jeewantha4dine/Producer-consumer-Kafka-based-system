@@ -72,8 +72,7 @@ async function handleError(message: any, error: Error) {
     retryMap.set(order.orderId, retryCount + 1);
     console.log(`🔄 Retry attempt ${retryCount + 1}/${MAX_RETRIES} for ${order.orderId}`);
     
-    // In a real system, you might re-queue this
-    // For this demo, we'll just log it
+    
   } else {
     // Send to Dead Letter Queue
     console.log(`💀 Sending ${order.orderId} to DLQ after ${MAX_RETRIES} failures`);
