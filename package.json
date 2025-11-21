@@ -1,0 +1,34 @@
+{
+  "name": "producer-consumer-kafka-based-system",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "producer": "ts-node src/producer/producer.ts",
+    "consumer": "ts-node src/consumer/consumer.ts",
+    "start:kafka": "docker-compose up -d",
+    "stop:kafka": "docker-compose down"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeewantha4dine/Producer-consumer-Kafka-based-system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jeewantha4dine/Producer-consumer-Kafka-based-system/issues"
+  },
+  "homepage": "https://github.com/jeewantha4dine/Producer-consumer-Kafka-based-system#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "avsc": "^5.7.9",
+    "kafkajs": "^2.2.4"
+  }
+}
