@@ -48,8 +48,8 @@ async function processMessage(payload: EachMessagePayload) {
     orderCount++;
     const runningAverage = totalPrice / orderCount;
 
-    console.log(`💰 Running Average Price: $${runningAverage.toFixed(2)}`);
-    console.log(`📊 Total Orders Processed: ${orderCount}`);
+    console.log(`Running Average Price: $${runningAverage.toFixed(2)}`);
+    console.log(`Total Orders Processed: ${orderCount}`);
 
     // Clear retry count on success
     if (retryMap.has(order.orderId)) {
@@ -65,17 +65,17 @@ async function handleError(message: any, error: Error) {
   const order = orderSchema.fromBuffer(message.value as Buffer) as Order;
   const retryCount = retryMap.get(order.orderId) || 0;
 
-  console.error(`❌ Error processing ${order.orderId}: ${error.message}`);
+  console.error(`Error processing ${order.orderId}: ${error.message}`);
 
   if (retryCount < MAX_RETRIES) {
     // Retry logic
     retryMap.set(order.orderId, retryCount + 1);
-    console.log(`🔄 Retry attempt ${retryCount + 1}/${MAX_RETRIES} for ${order.orderId}`);
+    console.log(`Retry attempt ${retryCount + 1}/${MAX_RETRIES} for ${order.orderId}`);
     
     
   } else {
     // Send to Dead Letter Queue
-    console.log(`💀 Sending ${order.orderId} to DLQ after ${MAX_RETRIES} failures`);
+    console.log(`Sending ${order.orderId} to DLQ after ${MAX_RETRIES} failures`);
     
     await producer.send({
       topic: 'orders-dlq',
